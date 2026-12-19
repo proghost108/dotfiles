@@ -128,13 +128,13 @@ hl.config({
 
     -- Change transparency of focused and unfocused windows
     active_opacity   = 1.0,
-    inactive_opacity = 1.0,
+    inactive_opacity = 0.94,
 
     shadow           = {
-      enabled      = false,
-      range        = 4,
+      enabled      = true,
+      range        = 14,
       render_power = 3,
-      color        = 0xee1a1a1a,
+      color        = 0x55000000,
     },
 
     blur             = {
@@ -420,6 +420,21 @@ hl.window_rule({
 --     no_anim = true,
 -- })
 -- overlayLayerRule:set_enabled(false)
+
+-- Frosted blur for SwayNC and Quickshell overlays
+hl.layer_rule({
+  name         = "blur-swaync",
+  match        = { namespace = "^swaync-(control-center|notification-window)$" },
+  blur         = true,
+  ignore_alpha = 0.2,
+})
+
+hl.layer_rule({
+  name         = "blur-quickshell-overlays",
+  match        = { namespace = "^qs-(launcher|clipboard|power|wallpaper)$" },
+  blur         = true,
+  ignore_alpha = 0.2,
+})
 
 -- Hyprland-run windowrule
 hl.window_rule({

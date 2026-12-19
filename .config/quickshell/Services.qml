@@ -130,6 +130,7 @@ Singleton {
     property string netType: "offline"   // "wifi" | "ethernet" | "offline"
     property int netSignal: 0
     property string netLabel: "Offline"
+    property string netIp: ""
     property bool wifiEnabled: true
 
     Process {
@@ -137,14 +138,17 @@ Singleton {
         command: [
             "sh", "-c",
             "radio=$(nmcli radio wifi 2>/dev/null); " +
-            "dev=$(nmcli -t -f TYPE,STATE,CONNECTION dev status 2>/dev/null | grep ':connected:' | head -n1); " +
-            "if [ -z \"$dev\" ]; then echo \"offline|0|Offline|${radio:-enabled}\"; exit 0; fi; " +
-            "type=$(echo \"$dev\" | cut -d: -f1); " +
-            "conn=$(echo \"$dev\" | cut -d: -f3); " +
+            "line=$(nmcli -t -f DEVICE,TYPE,STATE,CONNECTION dev status 2>/dev/null | awk -F: '$3==\"connected\" && $2==\"ethernet\"{print; exit}'); " +
+            "[ -z \"$line\" ] && line=$(nmcli -t -f DEVICE,TYPE,STATE,CONNECTION dev status 2>/dev/null | awk -F: '$3==\"connected\" && $2==\"wifi\"{print; exit}'); " +
+            "if [ -z \"$line\" ]; then echo \"offline|0|Offline|${radio:-enabled}|\"; exit 0; fi; " +
+            "iface=$(echo \"$line\" | cut -d: -f1); " +
+            "type=$(echo \"$line\" | cut -d: -f2); " +
+            "conn=$(echo \"$line\" | cut -d: -f4-); " +
+            "ip=$(ip -4 -o addr show dev \"$iface\" 2>/dev/null | awk '{print $4}' | cut -d/ -f1 | head -n1); " +
             "if [ \"$type\" = 'wifi' ]; then " +
             "  sig=$(nmcli -t -f IN-USE,SIGNAL dev wifi 2>/dev/null | awk -F: '$1==\"*\"{print $2; exit}'); " +
-            "  echo \"wifi|${sig:-0}|${conn}|${radio:-enabled}\"; " +
-            "else echo \"ethernet|100|${conn}|${radio:-enabled}\"; fi"
+            "  echo \"wifi|${sig:-0}|${conn}|${radio:-enabled}|${ip}\"; " +
+            "else echo \"ethernet|100|${conn}|${radio:-enabled}|${ip}\"; fi"
         ]
         running: true
         stdout: SplitParser {
@@ -155,6 +159,7 @@ Singleton {
                     root.netSignal = parseInt(parts[1]) || 0;
                     root.netLabel = parts[2] || "Offline";
                     root.wifiEnabled = (parts[3] === "enabled");
+                    root.netIp = parts.length >= 5 ? parts[4] : "";
                 }
             }
         }

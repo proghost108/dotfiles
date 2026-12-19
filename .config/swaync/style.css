@@ -1,10 +1,10 @@
 /* E-ink monochrome theme matched to black-and-white topographic wallpaper & Waybar */
 :root {
-  --cc-bg: #0a0a0a;
+  --cc-bg: rgba(10, 10, 10, 0.86);
   --noti-border-color: #363632;
   --noti-border-subtle: #252522;
   --noti-bg: 10, 10, 10;
-  --noti-bg-alpha: 1;
+  --noti-bg-alpha: 0.86;
   --noti-bg-darker: #141414;
   --noti-bg-hover: #222220;
   --noti-bg-focus: #1a1a18;

@@ -70,15 +70,6 @@ Item {
                 color: drawer.visible ? Theme.inkBg : Theme.inkDivider
             }
 
-            // Network glyph
-            Text {
-                anchors.verticalCenter: parent.verticalCenter
-                text: root.netGlyph()
-                font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontSize + 2
-                color: drawer.visible ? Theme.inkBg : (Services.netType === "offline" ? Theme.paperDim : Theme.paperFg)
-            }
-
             // Bluetooth glyph
             Text {
                 anchors.verticalCenter: parent.verticalCenter
@@ -266,77 +257,66 @@ Item {
                     }
                 }
 
-                // --- Connectivity Cards (Wi-Fi + Bluetooth) ---
+                // --- Connectivity Cards (Ethernet/Network + Bluetooth) ---
                 Row {
                     width: parent.width
                     spacing: 8
 
-                    // Wi-Fi card
+                    // Network status card (read-only Ethernet/IP indicator)
                     Rectangle {
                         width: (parent.width - 8) / 2
                         height: 60
                         radius: 6
-                        color: Services.wifiEnabled ? Theme.paperFg : Theme.inkSurface
+                        color: Theme.inkSurface
                         border.width: 1
-                        border.color: Services.wifiEnabled ? Theme.paperFg : Theme.inkDivider
-
-                        Behavior on color { ColorAnimation { duration: 140 } }
+                        border.color: Services.netType === "offline" ? Theme.inkDivider : Theme.inkBorder
 
                         Column {
                             anchors.left: parent.left
-                            anchors.right: wifiGear.left
+                            anchors.right: netGear.left
                             anchors.verticalCenter: parent.verticalCenter
                             anchors.leftMargin: 10
                             anchors.rightMargin: 4
                             spacing: 3
 
                             Text {
-                                text: root.netGlyph() + "  NET"
+                                text: root.netGlyph() + "  " + (Services.netType === "ethernet" ? "ETH" : (Services.netType === "wifi" ? "WIFI" : "NET"))
                                 font.family: Theme.fontFamily
                                 font.pixelSize: 11
                                 font.weight: Font.Bold
-                                color: Services.wifiEnabled ? Theme.inkBg : Theme.paperFg
+                                color: Services.netType === "offline" ? Theme.paperDim : Theme.paperFg
                             }
 
                             Text {
                                 width: parent.width
                                 elide: Text.ElideRight
-                                text: Services.netLabel
+                                text: Services.netType === "offline" ? "Offline" : (Services.netIp !== "" ? Services.netIp : Services.netLabel)
                                 font.family: Theme.fontFamily
                                 font.pixelSize: 10
-                                color: Services.wifiEnabled ? Theme.inkHover : Theme.paperMuted
+                                color: Services.netType === "offline" ? Theme.paperDim : Theme.paperMuted
                             }
                         }
 
-                        MouseArea {
-                            anchors.left: parent.left
-                            anchors.top: parent.top
-                            anchors.bottom: parent.bottom
-                            anchors.right: wifiGear.left
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: Services.toggleWifi()
-                        }
-
                         Rectangle {
-                            id: wifiGear
+                            id: netGear
                             anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter
                             anchors.rightMargin: 6
                             width: 22
                             height: 22
                             radius: 4
-                            color: wifiGearMouse.containsMouse ? (Services.wifiEnabled ? Theme.paperMuted : Theme.inkHover) : "transparent"
+                            color: netGearMouse.containsMouse ? Theme.inkHover : "transparent"
 
                             Text {
                                 anchors.centerIn: parent
                                 text: ""
                                 font.family: Theme.fontFamily
                                 font.pixelSize: 11
-                                color: Services.wifiEnabled ? Theme.inkBg : Theme.paperMuted
+                                color: Theme.paperMuted
                             }
 
                             MouseArea {
-                                id: wifiGearMouse
+                                id: netGearMouse
                                 anchors.fill: parent
                                 hoverEnabled: true
                                 cursorShape: Qt.PointingHandCursor
