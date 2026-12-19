@@ -1,26 +1,31 @@
 # E-ink monochrome theme for Yazi
-[manager]
+[mgr]
 cwd = { fg = "#8a8a83" }
-hovered = { fg = "#0a0a0a", bg = "#eaeae4", bold = true }
-preview_hovered = { underline = true }
 find_keyword = { fg = "#0a0a0a", bg = "#d0d0c8", bold = true }
 find_position = { fg = "#8a8a83", italic = true }
 marker_copied = { fg = "#eaeae4", bg = "#eaeae4" }
 marker_cut = { fg = "#8a8a83", bg = "#8a8a83" }
 marker_marked = { fg = "#d0d0c8", bg = "#d0d0c8" }
 marker_selected = { fg = "#eaeae4", bg = "#eaeae4" }
-tab_active = { fg = "#0a0a0a", bg = "#eaeae4", bold = true }
-tab_inactive = { fg = "#8a8a83", bg = "#141414" }
-tab_width = 1
 count_copied = { fg = "#0a0a0a", bg = "#eaeae4" }
 count_cut = { fg = "#0a0a0a", bg = "#8a8a83" }
 count_selected = { fg = "#0a0a0a", bg = "#d0d0c8" }
 border_symbol = "│"
 border_style = { fg = "#363632" }
 
+[indicator]
+parent = { fg = "#eaeae4", bg = "#222220" }
+current = { fg = "#0a0a0a", bg = "#eaeae4", bold = true }
+preview = { underline = true }
+padding = { open = " ", close = " " }
+
+[tabs]
+active = { fg = "#0a0a0a", bg = "#eaeae4", bold = true }
+inactive = { fg = "#8a8a83", bg = "#141414" }
+
 [status]
-separator_open = ""
-separator_close = ""
+sep_left = { open = "", close = "" }
+sep_right = { open = "", close = "" }
 overall = { fg = "#eaeae4", bg = "#141414" }
 progress_label = { fg = "#eaeae4", bold = true }
 progress_normal = { fg = "#eaeae4", bg = "#252522" }
@@ -37,7 +42,7 @@ title = { fg = "#eaeae4" }
 value = { fg = "#eaeae4" }
 selected = { reversed = true }
 
-[completion]
+[cmp]
 border = { fg = "#363632" }
 active = { fg = "#0a0a0a", bg = "#eaeae4", bold = true }
 inactive = { fg = "#8a8a83" }
@@ -47,6 +52,6 @@ rules = [
   { mime = "image/*", fg = "#d0d0c8" },
   { mime = "video/*", fg = "#b4b4ac" },
   { mime = "audio/*", fg = "#b4b4ac" },
-  { name = "*/", fg = "#eaeae4", bold = true },
-  { name = "*", fg = "#c8c8c0" },
+  { url = "*/", fg = "#eaeae4", bold = true },
+  { url = "*", fg = "#c8c8c0" },
 ]
