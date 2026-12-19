@@ -1,0 +1,64 @@
+/* E-ink monochrome Firefox chrome */
+:root {
+  --eink-bg: #0a0a0a;
+  --eink-surface: #141414;
+  --eink-hover: #222220;
+  --eink-border: #363632;
+  --eink-divider: #252522;
+  --eink-fg: #eaeae4;
+  --eink-muted: #8a8a83;
+  --eink-dim: #565651;
+
+  --toolbar-bgcolor: var(--eink-bg) !important;
+  --toolbar-color: var(--eink-fg) !important;
+  --lwt-accent-color: var(--eink-bg) !important;
+  --lwt-text-color: var(--eink-fg) !important;
+  --toolbar-field-background-color: var(--eink-surface) !important;
+  --toolbar-field-color: var(--eink-fg) !important;
+  --toolbar-field-focus-background-color: var(--eink-surface) !important;
+  --toolbar-field-focus-color: var(--eink-fg) !important;
+  --toolbar-field-border-color: var(--eink-border) !important;
+  --toolbar-field-focus-border-color: var(--eink-fg) !important;
+  --focus-outline-color: var(--eink-fg) !important;
+  --tab-selected-bgcolor: var(--eink-surface) !important;
+  --tab-selected-textcolor: var(--eink-fg) !important;
+  --arrowpanel-background: var(--eink-bg) !important;
+  --arrowpanel-color: var(--eink-fg) !important;
+  --arrowpanel-border-color: var(--eink-border) !important;
+}
+
+#navigator-toolbox {
+  background-color: var(--eink-bg) !important;
+  border-bottom: 1px solid var(--eink-divider) !important;
+}
+
+#urlbar-background {
+  background-color: var(--eink-surface) !important;
+  border: 1px solid var(--eink-border) !important;
+  border-radius: 6px !important;
+}
+
+#urlbar[focused="true"] > #urlbar-background {
+  border-color: var(--eink-fg) !important;
+}
+
+.tab-background[selected="true"] {
+  background-color: var(--eink-surface) !important;
+  border: 1px solid var(--eink-border) !important;
+  box-shadow: none !important;
+}
+
+.tabbrowser-tab:not([selected="true"]) .tab-label {
+  color: var(--eink-muted) !important;
+}
+
+.tabbrowser-tab[selected="true"] .tab-label {
+  color: var(--eink-fg) !important;
+  font-weight: 600 !important;
+}
+
+#sidebar-box,
+#sidebar-header {
+  background-color: var(--eink-bg) !important;
+  color: var(--eink-fg) !important;
+}

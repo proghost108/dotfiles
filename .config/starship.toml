@@ -1,0 +1,22 @@
+# Minimal e-ink monochrome Starship prompt
+add_newline = true
+format = "$directory$git_branch$git_status$character"
+
+[directory]
+style = "bold #eaeae4"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+symbol = " "
+format = "[$symbol$branch]($style) "
+style = "#8a8a83"
+
+[git_status]
+style = "#b4b4ac"
+format = "([$all_status$ahead_behind]($style) )"
+
+[character]
+success_symbol = "[❯](bold #eaeae4)"
+error_symbol = "[❯](bold #8a8a83)"
+vimcmd_symbol = "[❮](bold #eaeae4)"

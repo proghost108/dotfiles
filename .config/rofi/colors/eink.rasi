@@ -1,0 +1,12 @@
+/**
+ * E-Ink Monochrome Color Scheme
+ **/
+
+* {
+    background:     #0a0a0aFF;
+    background-alt: #141414FF;
+    foreground:     #eaeae4FF;
+    selected:       #eaeae4FF;
+    active:         #d0d0c8FF;
+    urgent:         #eaeae4FF;
+}

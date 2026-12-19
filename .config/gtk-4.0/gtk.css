@@ -1,0 +1,38 @@
+/* E-ink monochrome GTK4 / libadwaita overrides */
+@define-color accent_color #eaeae4;
+@define-color accent_bg_color #eaeae4;
+@define-color accent_fg_color #0a0a0a;
+@define-color window_bg_color #0a0a0a;
+@define-color window_fg_color #eaeae4;
+@define-color view_bg_color #10100f;
+@define-color view_fg_color #eaeae4;
+@define-color headerbar_bg_color #0a0a0a;
+@define-color headerbar_fg_color #eaeae4;
+@define-color headerbar_border_color #252522;
+@define-color sidebar_bg_color #0e0e0d;
+@define-color sidebar_fg_color #eaeae4;
+@define-color card_bg_color #141414;
+@define-color card_fg_color #eaeae4;
+@define-color popover_bg_color #141414;
+@define-color popover_fg_color #eaeae4;
+@define-color dialog_bg_color #141414;
+@define-color dialog_fg_color #eaeae4;
+@define-color borders #363632;
+
+:root {
+  --accent-color: #eaeae4;
+  --accent-bg-color: #eaeae4;
+  --accent-fg-color: #0a0a0a;
+  --window-bg-color: #0a0a0a;
+  --window-fg-color: #eaeae4;
+  --view-bg-color: #10100f;
+  --view-fg-color: #eaeae4;
+  --headerbar-bg-color: #0a0a0a;
+  --headerbar-fg-color: #eaeae4;
+  --sidebar-bg-color: #0e0e0d;
+  --sidebar-fg-color: #eaeae4;
+  --card-bg-color: #141414;
+  --card-fg-color: #eaeae4;
+  --popover-bg-color: #141414;
+  --popover-fg-color: #eaeae4;
+}

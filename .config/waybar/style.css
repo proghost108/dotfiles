@@ -1,0 +1,166 @@
+/* E-ink monochrome palette matched to black-and-white topographic wallpaper */
+@define-color ink_bg       #0a0a0a;
+@define-color ink_surface  #141414;
+@define-color ink_hover    #222220;
+@define-color ink_border   #363632;
+@define-color ink_divider  #252522;
+@define-color paper_fg     #eaeae4;
+@define-color paper_muted  #8a8a83;
+@define-color paper_dim    #565651;
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Fira Code", "Symbols Nerd Font", monospace;
+    font-size: 12px;
+    font-weight: 500;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: transparent;
+    color: @paper_fg;
+    border: none;
+    border-radius: 0;
+}
+
+tooltip {
+    background-color: @ink_bg;
+    color: @paper_fg;
+    border: 1px solid @ink_border;
+    border-radius: 4px;
+}
+
+tooltip label {
+    color: @paper_fg;
+    padding: 4px 6px;
+}
+
+#workspaces {
+    background-color: @ink_bg;
+    border: 1px solid @ink_border;
+    border-radius: 4px;
+    margin: 0;
+    padding: 2px;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    margin: 0 1px;
+    color: @paper_muted;
+    background-color: transparent;
+    border-radius: 2px;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+#workspaces button:hover {
+    background-color: @ink_hover;
+    color: @paper_fg;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#workspaces button.active {
+    background-color: @paper_fg;
+    color: @ink_bg;
+    font-weight: 700;
+}
+
+#workspaces button.urgent {
+    background-color: @ink_hover;
+    color: @paper_fg;
+    border: 1px solid @paper_fg;
+}
+
+#submap,
+#clock,
+#pulseaudio,
+#network,
+#bluetooth,
+#battery,
+#custom-notification,
+#tray {
+    background-color: @ink_bg;
+    color: @paper_fg;
+    border: 1px solid @ink_border;
+    border-radius: 4px;
+    padding: 0 9px;
+    margin: 0;
+    transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+#submap {
+    background-color: @paper_fg;
+    color: @ink_bg;
+    border-color: @paper_fg;
+    font-weight: 700;
+}
+
+#clock {
+    padding: 0 14px;
+    font-weight: 600;
+}
+
+#clock:hover,
+#pulseaudio:hover,
+#network:hover,
+#bluetooth:hover,
+#battery:hover,
+#custom-notification:hover {
+    background-color: @ink_surface;
+    border-color: @paper_muted;
+}
+
+#pulseaudio.muted,
+#network.disconnected,
+#bluetooth.off,
+#bluetooth.disabled,
+#custom-notification.dnd-none,
+#custom-notification.inhibited-none,
+#custom-notification.dnd-inhibited-none {
+    color: @paper_dim;
+    border-color: @ink_divider;
+}
+
+#custom-notification {
+    padding: 0 10px;
+    font-size: 14px;
+}
+
+#custom-notification.notification,
+#custom-notification.dnd-notification,
+#custom-notification.inhibited-notification,
+#custom-notification.dnd-inhibited-notification {
+    background-color: @paper_fg;
+    color: @ink_bg;
+    border-color: @paper_fg;
+}
+
+#battery.charging,
+#battery.plugged {
+    border-color: @paper_muted;
+}
+
+#battery.warning:not(.charging) {
+    border-color: @paper_fg;
+}
+
+#battery.critical:not(.charging) {
+    background-color: @paper_fg;
+    color: @ink_bg;
+    border-color: @paper_fg;
+    font-weight: 700;
+}
+
+#tray {
+    padding: 0 8px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: @ink_hover;
+}

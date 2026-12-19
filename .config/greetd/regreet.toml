@@ -1,0 +1,22 @@
+[background]
+path = "/etc/greetd/wallpaper.jpg"
+fit = "Cover"
+
+[GTK]
+application_prefer_dark_theme = true
+cursor_theme_name = "Adwaita"
+cursor_blink = true
+font_name = "JetBrainsMono Nerd Font 11"
+icon_theme_name = "Papirus-Dark"
+theme_name = "Adwaita"
+
+[commands]
+reboot = ["systemctl", "reboot"]
+poweroff = ["systemctl", "poweroff"]
+
+[widget.clock]
+format = "%I:%M %p  ·  %a %d %b"
+resolution = "1000ms"
+justification = "center"
+valign = "start"
+halign = "center"

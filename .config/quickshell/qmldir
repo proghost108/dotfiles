@@ -1,0 +1,19 @@
+singleton Theme 1.0 Theme.qml
+singleton Services 1.0 Services.qml
+singleton LockContext 1.0 LockContext.qml
+Island 1.0 Island.qml
+Bar 1.0 Bar.qml
+OsdOverlay 1.0 OsdOverlay.qml
+DesktopClock 1.0 DesktopClock.qml
+WorkspacesModule 1.0 WorkspacesModule.qml
+SubmapModule 1.0 SubmapModule.qml
+ClockModule 1.0 ClockModule.qml
+StatusCapsule 1.0 StatusCapsule.qml
+TrayModule 1.0 TrayModule.qml
+NotificationModule 1.0 NotificationModule.qml
+LockSurface 1.0 LockSurface.qml
+LockWindow 1.0 LockWindow.qml
+LauncherOverlay 1.0 LauncherOverlay.qml
+ClipboardOverlay 1.0 ClipboardOverlay.qml
+PowerOverlay 1.0 PowerOverlay.qml
+WallpaperOverlay 1.0 WallpaperOverlay.qml

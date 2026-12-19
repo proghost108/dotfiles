@@ -1,0 +1,13 @@
+.DS_Store
+*.log
+*.swp
+*.swo
+*.bak
+__pycache__/
+.cache/
+# Keep Firefox profile history/cookies/tokens strictly out of git
+*.sqlite
+*.db
+cookies*
+logins.json
+key4.db
