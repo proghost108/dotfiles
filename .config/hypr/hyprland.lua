@@ -55,7 +55,7 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("hypridle")
   hl.exec_cmd("hyprctl setcursor Bibata-Modern-Classic 18")
   hl.exec_cmd("awww-daemon")
-  hl.exec_cmd("sh -c 'sleep 0.5 && awww img /home/rai/Pictures/Wallpapers/black-and-white-topographic-complexity-backiee-HD.jpg'")
+  hl.exec_cmd("sh -c 'sleep 0.5 && awww img /home/rai/Pictures/Wallpapers/suryamandal.png'")
   hl.exec_cmd("wl-paste --watch cliphist store")
 end)
 

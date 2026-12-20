@@ -8,7 +8,7 @@ WlSessionLockSurface {
 
     color: "#0a0a0a"
 
-    readonly property string wallpaperPath: "file:///home/rai/Pictures/Wallpapers/black-and-white-topographic-complexity-backiee-HD.jpg"
+    readonly property string wallpaperPath: "file:///home/rai/Pictures/Wallpapers/suryamandal.png"
     property real reveal: 0.0
     property bool unlockedFlash: false
     property real shakeOffset: 0.0

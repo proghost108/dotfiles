@@ -2,5 +2,5 @@
 vt = 1
 
 [default_session]
-command = "dbus-run-session cage -s -- quickshell -p /etc/greetd/quickshell"
+command = "env QT_WAYLAND_DISABLE_WINDOWDECORATION=1 dbus-run-session cage -s -- quickshell -p /etc/greetd/quickshell"
 user = "greeter"

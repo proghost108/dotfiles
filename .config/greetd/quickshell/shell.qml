@@ -110,6 +110,7 @@ ShellRoot {
     FloatingWindow {
         id: win
         visible: true
+        fullscreen: true
         title: "E-Ink Login"
         color: root.inkBg
         implicitWidth: 1280
