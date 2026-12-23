@@ -30,6 +30,47 @@ PanelWindow {
 
             WorkspacesModule {}
             SubmapModule {}
+
+            Island {
+                visible: Services.recording
+                active: true
+                horizontalPadding: 10
+
+                Row {
+                    anchors.centerIn: parent
+                    spacing: 6
+
+                    Rectangle {
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 7
+                        height: 7
+                        radius: 4
+                        color: Theme.inkBg
+
+                        SequentialAnimation on opacity {
+                            running: Services.recording
+                            loops: Animation.Infinite
+                            NumberAnimation { to: 0.2; duration: 550; easing.type: Easing.InOutSine }
+                            NumberAnimation { to: 1.0; duration: 550; easing.type: Easing.InOutSine }
+                        }
+                    }
+
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: "REC " + Services.recordingLabel
+                        font.family: Theme.fontFamily
+                        font.pixelSize: Theme.fontSize - 1
+                        font.weight: Font.Bold
+                        color: Theme.inkBg
+                    }
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: Services.stopRecording()
+                }
+            }
         }
 
         // Center: Editorial time/date + Calendar popup

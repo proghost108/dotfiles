@@ -255,4 +255,96 @@ Singleton {
     function toggleNotifDnd() {
         Quickshell.execDetached(["swaync-client", "-d", "-sw"]);
     }
+
+    // --- Caffeine / Keep-Awake (inhibits hypridle idle lock & DPMS off) ---
+    property bool caffeineActive: false
+
+    Process {
+        id: caffeineProc
+        command: ["systemd-inhibit", "--what=idle", "--who=Quickshell", "--why=Caffeine keep-awake", "sleep", "infinity"]
+        running: root.caffeineActive
+        onExited: {
+            if (root.caffeineActive) root.caffeineActive = false;
+        }
+    }
+
+    function toggleCaffeine() {
+        caffeineActive = !caffeineActive;
+    }
+
+    // --- Screen Recording (wf-recorder) ---
+    property bool hasRecorder: false
+    property bool recording: false
+    property int recordingSeconds: 0
+    property string lastRecordingPath: ""
+
+    readonly property string recordingLabel: {
+        const m = Math.floor(recordingSeconds / 60);
+        const s = recordingSeconds % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    }
+
+    Process {
+        id: recorderCheckProc
+        command: ["sh", "-c", "command -v wf-recorder >/dev/null 2>&1 && echo yes || echo no"]
+        running: true
+        stdout: SplitParser {
+            onRead: data => {
+                root.hasRecorder = (data.trim() === "yes");
+            }
+        }
+    }
+
+    Timer {
+        id: recTimer
+        interval: 1000
+        repeat: true
+        running: root.recording
+        onTriggered: root.recordingSeconds += 1
+    }
+
+    Process {
+        id: recProc
+        onExited: exitCode => {
+            if (root.recording) {
+                root.recording = false;
+                root.recordingSeconds = 0;
+                if (exitCode === 0 && root.lastRecordingPath !== "") {
+                    Quickshell.execDetached(["notify-send", "Recording saved", root.lastRecordingPath]);
+                }
+            }
+        }
+    }
+
+    function startRecording(region) {
+        if (recording) return;
+        const ts = Qt.formatDateTime(new Date(), "yyyy-MM-dd_hh-mm-ss");
+        const outPath = (Quickshell.env("HOME") || "/home/rai") + "/Videos/rec-" + ts + ".mp4";
+        lastRecordingPath = outPath;
+        if (!hasRecorder) {
+            Quickshell.execDetached(["notify-send", "wf-recorder not installed", "Install with: sudo pacman -S wf-recorder"]);
+            return;
+        }
+        if (region) {
+            recProc.command = [
+                "sh", "-c",
+                "mkdir -p \"$HOME/Videos\" && geom=$(slurp) || exit 1; exec wf-recorder -g \"$geom\" -f \"$1\"",
+                "--", outPath
+            ];
+        } else {
+            recProc.command = [
+                "sh", "-c",
+                "mkdir -p \"$HOME/Videos\" && exec wf-recorder -f \"$1\"",
+                "--", outPath
+            ];
+        }
+        recordingSeconds = 0;
+        recording = true;
+        recProc.running = true;
+    }
+
+    function stopRecording() {
+        if (!recording) return;
+        Quickshell.execDetached(["pkill", "-INT", "-x", "wf-recorder"]);
+    }
 }

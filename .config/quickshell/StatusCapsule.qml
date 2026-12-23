@@ -81,6 +81,16 @@ Item {
                 color: drawer.visible ? Theme.inkBg : (Services.btPowered ? Theme.paperFg : Theme.paperDim)
             }
 
+            // Caffeine active glyph
+            Text {
+                visible: Services.caffeineActive
+                anchors.verticalCenter: parent.verticalCenter
+                text: "󰅶"
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.fontSize + 1
+                color: drawer.visible ? Theme.inkBg : Theme.paperFg
+            }
+
             // Optional battery segment
             Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
@@ -212,14 +222,51 @@ Item {
                                 color: Theme.paperMuted
                             }
 
-                            Text {
+                            Row {
                                 anchors.right: parent.right
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: Services.muted ? "MUTED" : (Services.volume + "%")
-                                font.family: Theme.fontFamily
-                                font.pixelSize: 11
-                                font.weight: Font.Bold
-                                color: Services.muted ? Theme.paperDim : Theme.paperFg
+                                spacing: 8
+
+                                Text {
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    text: Services.muted ? "MUTED" : (Services.volume + "%")
+                                    font.family: Theme.fontFamily
+                                    font.pixelSize: 11
+                                    font.weight: Font.Bold
+                                    color: Services.muted ? Theme.paperDim : Theme.paperFg
+                                }
+
+                                Rectangle {
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    width: mixerLbl.implicitWidth + 10
+                                    height: 16
+                                    radius: 8
+                                    color: mixerMouse.containsMouse ? Theme.paperFg : Theme.inkBg
+                                    border.width: 1
+                                    border.color: mixerMouse.containsMouse ? Theme.paperFg : Theme.inkDivider
+
+                                    Text {
+                                        id: mixerLbl
+                                        anchors.centerIn: parent
+                                        text: "MIXER"
+                                        font.family: Theme.fontFamily
+                                        font.pixelSize: 8
+                                        font.weight: Font.Bold
+                                        font.letterSpacing: 0.4
+                                        color: mixerMouse.containsMouse ? Theme.inkBg : Theme.paperMuted
+                                    }
+
+                                    MouseArea {
+                                        id: mixerMouse
+                                        anchors.fill: parent
+                                        hoverEnabled: true
+                                        cursorShape: Qt.PointingHandCursor
+                                        onClicked: {
+                                            drawer.visible = false;
+                                            Quickshell.execDetached(["qs", "ipc", "call", "audio", "toggle"]);
+                                        }
+                                    }
+                                }
                             }
                         }
 
@@ -402,7 +449,7 @@ Item {
                                 cursorShape: Qt.PointingHandCursor
                                 onClicked: {
                                     drawer.visible = false;
-                                    Quickshell.execDetached(["blueman-manager"]);
+                                    Quickshell.execDetached(["qs", "ipc", "call", "bluetooth", "toggle"]);
                                 }
                             }
                         }
@@ -453,6 +500,101 @@ Item {
                                 hoverEnabled: true
                                 cursorShape: Qt.PointingHandCursor
                                 onClicked: Services.setPowerProfile(modelData.prof)
+                            }
+                        }
+                    }
+                }
+
+                // --- Quick Toggles (Caffeine + Capture) ---
+                Row {
+                    width: parent.width
+                    spacing: 6
+
+                    Rectangle {
+                        width: (parent.width - 6) / 2
+                        height: 28
+                        radius: 6
+                        color: Services.caffeineActive ? Theme.paperFg : (caffMouse.containsMouse ? Theme.inkHover : Theme.inkSurface)
+                        border.width: 1
+                        border.color: Services.caffeineActive ? Theme.paperFg : Theme.inkDivider
+
+                        Behavior on color { ColorAnimation { duration: 120 } }
+
+                        Row {
+                            anchors.centerIn: parent
+                            spacing: 6
+
+                            Text {
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: Services.caffeineActive ? "󰅶" : "󰛊"
+                                font.family: Theme.fontFamily
+                                font.pixelSize: 12
+                                color: Services.caffeineActive ? Theme.inkBg : Theme.paperFg
+                            }
+
+                            Text {
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: Services.caffeineActive ? "Awake" : "Caffeine"
+                                font.family: Theme.fontFamily
+                                font.pixelSize: 10
+                                font.weight: Services.caffeineActive ? Font.Bold : Font.Medium
+                                color: Services.caffeineActive ? Theme.inkBg : Theme.paperMuted
+                            }
+                        }
+
+                        MouseArea {
+                            id: caffMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: Services.toggleCaffeine()
+                        }
+                    }
+
+                    Rectangle {
+                        width: (parent.width - 6) / 2
+                        height: 28
+                        radius: 6
+                        color: Services.recording ? Theme.paperFg : (capMouse.containsMouse ? Theme.inkHover : Theme.inkSurface)
+                        border.width: 1
+                        border.color: Services.recording ? Theme.paperFg : Theme.inkDivider
+
+                        Behavior on color { ColorAnimation { duration: 120 } }
+
+                        Row {
+                            anchors.centerIn: parent
+                            spacing: 6
+
+                            Text {
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: Services.recording ? "󰓛" : "󰄀"
+                                font.family: Theme.fontFamily
+                                font.pixelSize: 12
+                                color: Services.recording ? Theme.inkBg : Theme.paperFg
+                            }
+
+                            Text {
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: Services.recording ? ("Stop " + Services.recordingLabel) : "Capture"
+                                font.family: Theme.fontFamily
+                                font.pixelSize: 10
+                                font.weight: Services.recording ? Font.Bold : Font.Medium
+                                color: Services.recording ? Theme.inkBg : Theme.paperMuted
+                            }
+                        }
+
+                        MouseArea {
+                            id: capMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                drawer.visible = false;
+                                if (Services.recording) {
+                                    Services.stopRecording();
+                                } else {
+                                    Quickshell.execDetached(["qs", "ipc", "call", "capture", "toggle"]);
+                                }
                             }
                         }
                     }

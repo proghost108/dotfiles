@@ -27,4 +27,7 @@ ShellRoot {
     PowerOverlay {}
     WallpaperOverlay {}
     BluetoothOverlay {}
+    CheatsheetOverlay {}
+    AudioOverlay {}
+    CaptureOverlay {}
 }

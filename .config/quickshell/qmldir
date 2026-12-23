@@ -18,3 +18,6 @@ ClipboardOverlay 1.0 ClipboardOverlay.qml
 PowerOverlay 1.0 PowerOverlay.qml
 WallpaperOverlay 1.0 WallpaperOverlay.qml
 BluetoothOverlay 1.0 BluetoothOverlay.qml
+CheatsheetOverlay 1.0 CheatsheetOverlay.qml
+AudioOverlay 1.0 AudioOverlay.qml
+CaptureOverlay 1.0 CaptureOverlay.qml

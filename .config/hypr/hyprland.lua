@@ -303,12 +303,15 @@ hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", actio
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("qs ipc call launcher toggle || pkill -x rofi || ~/.config/rofi/launchers/type-1/launcher.sh"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs ipc call wallpaper toggle"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("qs ipc call bluetooth toggle || blueman-manager"))
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("qs ipc call audio toggle"))
+hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd("qs ipc call cheatsheet toggle"))
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("qs ipc call capture toggle"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(mainMod .. " + SHIFT + RETURN", hl.dsp.exec_cmd("helium-browser"))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("qs ipc call power toggle || ~/.local/bin/powermenu.sh"))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("pkill -x quickshell && sleep 0.2; quickshell"))
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("sh -c 'pkill -x quickshell; sleep 0.2; quickshell'"))
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.submap("resize"))
 hl.bind("SUPER + SHIFT + N", hl.dsp.exec_cmd("pkill -x hyprsunset || hyprsunset -t 4000"))
 
@@ -432,7 +435,7 @@ hl.layer_rule({
 
 hl.layer_rule({
   name         = "blur-quickshell-overlays",
-  match        = { namespace = "^qs-(launcher|clipboard|power|wallpaper|bluetooth)$" },
+  match        = { namespace = "^qs-(launcher|clipboard|power|wallpaper|bluetooth|cheatsheet|audio|capture)$" },
   blur         = true,
   ignore_alpha = 0.2,
 })
