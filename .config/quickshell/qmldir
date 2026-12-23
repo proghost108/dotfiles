@@ -17,3 +17,4 @@ LauncherOverlay 1.0 LauncherOverlay.qml
 ClipboardOverlay 1.0 ClipboardOverlay.qml
 PowerOverlay 1.0 PowerOverlay.qml
 WallpaperOverlay 1.0 WallpaperOverlay.qml
+BluetoothOverlay 1.0 BluetoothOverlay.qml

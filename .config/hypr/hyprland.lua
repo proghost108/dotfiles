@@ -302,6 +302,7 @@ hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("qs ipc call launcher toggle || pkill -x rofi || ~/.config/rofi/launchers/type-1/launcher.sh"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs ipc call wallpaper toggle"))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("qs ipc call bluetooth toggle || blueman-manager"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(mainMod .. " + SHIFT + RETURN", hl.dsp.exec_cmd("helium-browser"))
@@ -431,7 +432,7 @@ hl.layer_rule({
 
 hl.layer_rule({
   name         = "blur-quickshell-overlays",
-  match        = { namespace = "^qs-(launcher|clipboard|power|wallpaper)$" },
+  match        = { namespace = "^qs-(launcher|clipboard|power|wallpaper|bluetooth)$" },
   blur         = true,
   ignore_alpha = 0.2,
 })

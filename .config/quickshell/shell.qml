@@ -1,3 +1,5 @@
+//@ pragma UseQApplication
+
 import Quickshell
 
 ShellRoot {
@@ -19,18 +21,10 @@ ShellRoot {
         }
     }
 
-    Variants {
-        model: Quickshell.screens
-
-        DesktopClock {
-            required property var modelData
-            screen: modelData
-        }
-    }
-
     LockWindow {}
     LauncherOverlay {}
     ClipboardOverlay {}
     PowerOverlay {}
     WallpaperOverlay {}
+    BluetoothOverlay {}
 }

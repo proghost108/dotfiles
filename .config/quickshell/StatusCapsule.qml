@@ -9,6 +9,8 @@ Item {
     implicitWidth: statusIsland.implicitWidth
     implicitHeight: Theme.barHeight
 
+    property double _lastDrawerCloseMs: 0
+
     function volumeGlyph() {
         if (Services.muted || Services.volume === 0) return "󰝟";
         if (Services.volume < 35) return "󰕿";
@@ -120,8 +122,10 @@ Item {
             onClicked: mouse => {
                 if (mouse.button === Qt.RightButton) {
                     Services.toggleMute();
-                } else {
-                    drawer.visible = !drawer.visible;
+                } else if (drawer.visible) {
+                    drawer.visible = false;
+                } else if (Date.now() - root._lastDrawerCloseMs > 180) {
+                    drawer.visible = true;
                 }
             }
             onWheel: wheel => {
@@ -134,16 +138,11 @@ Item {
         }
     }
 
-    HyprlandFocusGrab {
-        windows: [root.barWindow, drawer]
-        active: drawer.visible
-        onCleared: drawer.visible = false
-    }
-
-    // Quick Control Center Drawer
+    // Quick Control Center Drawer (uses native Wayland popup focus grab so all child clicks route cleanly)
     PopupWindow {
         id: drawer
         visible: false
+        grabFocus: true
         color: "transparent"
         implicitWidth: 288
         implicitHeight: drawerCol.implicitHeight + 24
@@ -153,7 +152,11 @@ Item {
         anchor.rect.y: root.barWindow.height + 6
 
         onVisibleChanged: {
-            if (visible) drawerKeyScope.forceActiveFocus();
+            if (visible) {
+                drawerKeyScope.forceActiveFocus();
+            } else {
+                root._lastDrawerCloseMs = Date.now();
+            }
         }
 
         Rectangle {

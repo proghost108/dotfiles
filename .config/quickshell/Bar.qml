@@ -47,7 +47,9 @@ PanelWindow {
             StatusCapsule {
                 barWindow: bar
             }
-            TrayModule {}
+            TrayModule {
+                barWindow: bar
+            }
             NotificationModule {}
         }
     }
