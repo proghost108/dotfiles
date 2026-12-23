@@ -1,6 +1,5 @@
 import QtQuick
 import Quickshell
-import Quickshell.Hyprland
 
 Item {
     id: root
@@ -11,6 +10,7 @@ Item {
 
     property int viewYear: Services.clockDate.getFullYear()
     property int viewMonth: Services.clockDate.getMonth()
+    property double _lastCalCloseMs: 0
 
     function shiftMonth(delta) {
         let m = viewMonth + delta;
@@ -70,24 +70,21 @@ Item {
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             onClicked: {
-                if (!calPopup.visible) {
+                if (calPopup.visible) {
+                    calPopup.visible = false;
+                } else if (Date.now() - root._lastCalCloseMs > 180) {
                     root.viewYear = Services.clockDate.getFullYear();
                     root.viewMonth = Services.clockDate.getMonth();
+                    calPopup.visible = true;
                 }
-                calPopup.visible = !calPopup.visible;
             }
         }
-    }
-
-    HyprlandFocusGrab {
-        windows: [root.barWindow, calPopup]
-        active: calPopup.visible
-        onCleared: calPopup.visible = false
     }
 
     PopupWindow {
         id: calPopup
         visible: false
+        grabFocus: true
         color: "transparent"
         implicitWidth: 260
         implicitHeight: calColumn.implicitHeight + 24
@@ -97,7 +94,11 @@ Item {
         anchor.rect.y: root.barWindow.height + 6
 
         onVisibleChanged: {
-            if (visible) calKeyScope.forceActiveFocus();
+            if (visible) {
+                calKeyScope.forceActiveFocus();
+            } else {
+                root._lastCalCloseMs = Date.now();
+            }
         }
 
         Rectangle {

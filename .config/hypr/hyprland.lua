@@ -110,20 +110,20 @@ hl.config({
 
     col              = {
       active_border   = "rgba(eaeae4ff)",
-      inactive_border = "rgba(313244aa)",
+      inactive_border = "rgba(363632cc)",
     },
 
     -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
     resize_on_border = false,
 
     -- Please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
-    allow_tearing    = flase,
+    allow_tearing    = false,
 
     layout           = "dwindle",
   },
 
   decoration = {
-    rounding         = 5,
+    rounding         = 8,
     rounding_power   = 2,
 
     -- Change transparency of focused and unfocused windows
