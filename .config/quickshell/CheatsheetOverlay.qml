@@ -37,6 +37,8 @@ PanelWindow {
         { group: "OVERLAYS & CAPTURE", keys: "ALT + X", desc: "Power menu" },
         { group: "OVERLAYS & CAPTURE", keys: "ALT + /", desc: "Keybind cheatsheet" },
         { group: "OVERLAYS & CAPTURE", keys: "ALT + Shift + P", desc: "Screenshot & record hub" },
+        { group: "OVERLAYS & CAPTURE", keys: "ALT + Shift + N", desc: "Quick-note scratchpad" },
+        { group: "OVERLAYS & CAPTURE", keys: "ALT + I", desc: "System monitor" },
         { group: "OVERLAYS & CAPTURE", keys: "Print", desc: "Region screenshot (annotate)" },
         { group: "OVERLAYS & CAPTURE", keys: "Shift + Print", desc: "Fullscreen screenshot to clipboard" },
 

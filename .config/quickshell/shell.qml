@@ -30,4 +30,6 @@ ShellRoot {
     CheatsheetOverlay {}
     AudioOverlay {}
     CaptureOverlay {}
+    NotesOverlay {}
+    SysMonOverlay {}
 }

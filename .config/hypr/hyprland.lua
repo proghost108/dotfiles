@@ -306,6 +306,8 @@ hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("qs ipc call bluetooth toggle || blue
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("qs ipc call audio toggle"))
 hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd("qs ipc call cheatsheet toggle"))
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("qs ipc call capture toggle"))
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("qs ipc call notes toggle"))
+hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("qs ipc call sysmon toggle"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(mainMod .. " + SHIFT + RETURN", hl.dsp.exec_cmd("helium-browser"))
@@ -435,7 +437,7 @@ hl.layer_rule({
 
 hl.layer_rule({
   name         = "blur-quickshell-overlays",
-  match        = { namespace = "^qs-(launcher|clipboard|power|wallpaper|bluetooth|cheatsheet|audio|capture)$" },
+  match        = { namespace = "^qs-(launcher|clipboard|power|wallpaper|bluetooth|cheatsheet|audio|capture|notes|sysmon)$" },
   blur         = true,
   ignore_alpha = 0.2,
 })
