@@ -26,13 +26,14 @@ copy_file() {
 
 echo "Syncing e-ink Hyprland dotfiles into $DEST..."
 
-for dir in hypr quickshell waybar kitty nvim swaync fastfetch rofi btop cava yazi luciole fontconfig greetd qt6ct gtk-3.0 gtk-4.0; do
+for dir in hypr quickshell waybar kitty nvim swaync fastfetch rofi btop cava yazi luciole satty xdg-desktop-portal fontconfig greetd qt6ct gtk-3.0 gtk-4.0; do
     copy_dir "$HOME/.config/$dir" ".config/$dir"
 done
 
 copy_file "$HOME/.config/starship.toml" ".config/starship.toml"
 copy_file "$HOME/.config/VSCodium/User/settings.json" ".config/VSCodium/User/settings.json"
 copy_file "$HOME/.zshrc" ".zshrc"
+copy_file "$HOME/.gitconfig" ".gitconfig"
 copy_file "$HOME/.gtkrc-2.0.mine" ".gtkrc-2.0.mine"
 copy_file "$HOME/.local/bin/powermenu.sh" ".local/bin/powermenu.sh"
 copy_file "$HOME/.local/share/icons/default/index.theme" ".local/share/icons/default/index.theme"

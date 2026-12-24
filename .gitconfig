@@ -1,0 +1,33 @@
+[user]
+	name = proghost108
+	email = proghost108@gmail.com
+
+[init]
+	defaultBranch = main
+
+[pull]
+	rebase = true
+
+[push]
+	autoSetupRemote = true
+
+[core]
+	autocrlf = input
+	editor = nvim
+
+[color]
+	ui = auto
+
+[color "diff"]
+	meta = "#8a8a83"
+	frag = "#b4b4ac"
+	old = "#565651"
+	new = "#eaeae4" bold
+
+[color "status"]
+	added = "#eaeae4" bold
+	changed = "#b4b4ac"
+	untracked = "#8a8a83"
+
+[diff]
+	colorMoved = default

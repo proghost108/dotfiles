@@ -21,7 +21,7 @@ PanelWindow {
         // Essentials
         { group: "ESSENTIALS", keys: "ALT + Enter", desc: "Open terminal (kitty)" },
         { group: "ESSENTIALS", keys: "ALT + Shift + Enter", desc: "Open browser (Helium)" },
-        { group: "ESSENTIALS", keys: "ALT + E", desc: "Open file manager (Nautilus)" },
+        { group: "ESSENTIALS", keys: "ALT + E", desc: "Open file manager (Luciole)" },
         { group: "ESSENTIALS", keys: "ALT + Q", desc: "Close focused window" },
         { group: "ESSENTIALS", keys: "ALT + L", desc: "Lock screen" },
         { group: "ESSENTIALS", keys: "ALT + R", desc: "Restart Quickshell" },

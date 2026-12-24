@@ -1,0 +1,36 @@
+# E-ink monochrome config for Satty 0.23+
+[general]
+fullscreen = false
+initial-tool = "brush"
+output-filename = "~/Pictures/Screenshots/satty-%Y-%m-%d_%H-%M-%S.png"
+copy-command = "wl-copy"
+early-exit = ["copy", "save"]
+actions-on-enter = ["save-to-clipboard"]
+actions-on-escape = ["exit"]
+actions-on-right-click = ["save-to-clipboard"]
+corner-radius = 8
+no-window-decoration = true
+disable-notifications = false
+zoom-factor = 1.1
+
+[font]
+family = "JetBrainsMono Nerd Font"
+style = "Medium"
+
+[color-palette]
+palette = [
+    "#eaeae4",
+    "#b4b4ac",
+    "#8a8a83",
+    "#565651",
+    "#0a0a0a",
+    "#d0d0c8",
+]
+custom = [
+    "#eaeae4",
+    "#d0d0c8",
+    "#b4b4ac",
+    "#8a8a83",
+    "#565651",
+    "#0a0a0a",
+]
