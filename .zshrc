@@ -1,13 +1,9 @@
 fastfetch
 
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 
-ZSH_THEME="powerlevel10k/powerlevel10k"
+ZSH_THEME=""
 
 # Standard plugins can be found in $ZSH/plugins/
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
@@ -30,11 +26,11 @@ export FZF_DEFAULT_OPTS="--color=bg:#0a0a0a,bg+:#222220,fg:#eaeae4,fg+:#eaeae4,h
 command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
 command -v fzf >/dev/null 2>&1 && source <(fzf --zsh)
 
-# Optional: switch from powerlevel10k to minimal e-ink starship prompt
-# command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
+# Minimal e-ink starship prompt
+command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
 
-# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+# Previous powerlevel10k config (kept commented for easy rollback)
+# [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
 
 unset ZSH_AUTOSUGGEST_USE_ASYNC

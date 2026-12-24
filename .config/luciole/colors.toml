@@ -1,0 +1,34 @@
+# E-ink monochrome palette for Luciole (auto-reloaded on save)
+[colors]
+primary = "#eaeae4"
+on_primary = "#0a0a0a"
+primary_container = "#222220"
+on_primary_container = "#eaeae4"
+
+secondary = "#d0d0c8"
+on_secondary = "#0a0a0a"
+secondary_container = "#222220"
+on_secondary_container = "#d0d0c8"
+
+tertiary = "#b4b4ac"
+on_tertiary = "#0a0a0a"
+tertiary_container = "#252522"
+on_tertiary_container = "#eaeae4"
+
+error = "#eaeae4"
+on_error = "#0a0a0a"
+error_container = "#565651"
+on_error_container = "#eaeae4"
+
+surface = "#0a0a0a"
+on_surface = "#eaeae4"
+on_surface_variant = "#8a8a83"
+surface_container_low = "#0e0e0d"
+surface_container = "#141414"
+surface_container_high = "#1c1c1a"
+surface_container_highest = "#222220"
+
+outline = "#565651"
+outline_variant = "#363632"
+shadow = "#000000"
+scrim = "#000000"

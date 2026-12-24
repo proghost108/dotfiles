@@ -26,7 +26,7 @@ copy_file() {
 
 echo "Syncing e-ink Hyprland dotfiles into $DEST..."
 
-for dir in hypr quickshell waybar kitty nvim swaync fastfetch rofi btop cava yazi fontconfig greetd qt6ct gtk-3.0 gtk-4.0; do
+for dir in hypr quickshell waybar kitty nvim swaync fastfetch rofi btop cava yazi luciole fontconfig greetd qt6ct gtk-3.0 gtk-4.0; do
     copy_dir "$HOME/.config/$dir" ".config/$dir"
 done
 

@@ -1,4 +1,4 @@
-/* E-ink monochrome GTK4 / libadwaita overrides */
+/* E-ink monochrome GTK4 / libadwaita + Nautilus overrides */
 @define-color accent_color #eaeae4;
 @define-color accent_bg_color #eaeae4;
 @define-color accent_fg_color #0a0a0a;
@@ -8,31 +8,188 @@
 @define-color view_fg_color #eaeae4;
 @define-color headerbar_bg_color #0a0a0a;
 @define-color headerbar_fg_color #eaeae4;
+@define-color headerbar_backdrop_color #0a0a0a;
 @define-color headerbar_border_color #252522;
+@define-color headerbar_shade_color #252522;
 @define-color sidebar_bg_color #0e0e0d;
 @define-color sidebar_fg_color #eaeae4;
+@define-color sidebar_backdrop_color #0c0c0b;
+@define-color sidebar_border_color #252522;
+@define-color sidebar_shade_color #252522;
+@define-color secondary_sidebar_bg_color #0e0e0d;
+@define-color secondary_sidebar_fg_color #eaeae4;
 @define-color card_bg_color #141414;
 @define-color card_fg_color #eaeae4;
 @define-color popover_bg_color #141414;
 @define-color popover_fg_color #eaeae4;
 @define-color dialog_bg_color #141414;
 @define-color dialog_fg_color #eaeae4;
+@define-color thumbnail_bg_color #141414;
+@define-color thumbnail_fg_color #eaeae4;
 @define-color borders #363632;
 
 :root {
   --accent-color: #eaeae4;
   --accent-bg-color: #eaeae4;
   --accent-fg-color: #0a0a0a;
+  --standalone-color-ok: #eaeae4;
   --window-bg-color: #0a0a0a;
   --window-fg-color: #eaeae4;
   --view-bg-color: #10100f;
   --view-fg-color: #eaeae4;
   --headerbar-bg-color: #0a0a0a;
   --headerbar-fg-color: #eaeae4;
+  --headerbar-backdrop-color: #0a0a0a;
+  --headerbar-border-color: #252522;
+  --headerbar-shade-color: rgba(0, 0, 0, 0.35);
   --sidebar-bg-color: #0e0e0d;
   --sidebar-fg-color: #eaeae4;
+  --sidebar-backdrop-color: #0c0c0b;
+  --sidebar-border-color: #252522;
+  --sidebar-shade-color: rgba(0, 0, 0, 0.35);
+  --secondary-sidebar-bg-color: #0e0e0d;
+  --secondary-sidebar-fg-color: #eaeae4;
+  --secondary-sidebar-backdrop-color: #0c0c0b;
+  --secondary-sidebar-border-color: #252522;
   --card-bg-color: #141414;
   --card-fg-color: #eaeae4;
+  --card-shade-color: #252522;
   --popover-bg-color: #141414;
   --popover-fg-color: #eaeae4;
+  --popover-shade-color: rgba(0, 0, 0, 0.45);
+  --dialog-bg-color: #141414;
+  --dialog-fg-color: #eaeae4;
+  --thumbnail-bg-color: #141414;
+  --thumbnail-fg-color: #eaeae4;
+  --border-color: #363632;
+  --shade-color: rgba(0, 0, 0, 0.4);
+  --scrollbar-outline-color: #0a0a0a;
+}
+
+/* Global typography & subtle borders */
+window {
+  background-color: #0a0a0a;
+  color: #eaeae4;
+}
+
+popover > contents {
+  background-color: #141414;
+  color: #eaeae4;
+  border: 1px solid #363632;
+  border-radius: 10px;
+}
+
+popover modelbutton:hover {
+  background-color: #eaeae4;
+  color: #0a0a0a;
+  border-radius: 6px;
+}
+
+/* Crisp inverted focus/selection accents */
+button.suggested-action {
+  background-color: #eaeae4;
+  color: #0a0a0a;
+  border: 1px solid #eaeae4;
+}
+
+button.suggested-action:hover {
+  background-color: #d0d0c8;
+}
+
+entry,
+searchentry {
+  background-color: #141414;
+  color: #eaeae4;
+  border: 1px solid #363632;
+  caret-color: #eaeae4;
+}
+
+entry:focus-within,
+searchentry:focus-within {
+  outline-color: rgba(234, 234, 228, 0.45);
+  border-color: #8a8a83;
+}
+
+/* --- Nautilus-specific e-ink polish --- */
+.nautilus-window headerbar {
+  background-color: #0a0a0a;
+  border-bottom: 1px solid #252522;
+}
+
+.nautilus-window .navigation-sidebar {
+  background-color: #0e0e0d;
+  color: #d0d0c8;
+}
+
+.nautilus-window .navigation-sidebar row {
+  border-radius: 8px;
+  margin: 1px 6px;
+}
+
+.nautilus-window .navigation-sidebar row:hover {
+  background-color: #222220;
+  color: #eaeae4;
+}
+
+.nautilus-window .navigation-sidebar row:selected {
+  background-color: #eaeae4;
+  color: #0a0a0a;
+  font-weight: 700;
+}
+
+.nautilus-window .navigation-sidebar row image {
+  filter: grayscale(100%);
+}
+
+/* Path bar pill */
+.nautilus-window .path-bar-box,
+.nautilus-window .nautilus-path-bar {
+  background-color: #141414;
+  border: 1px solid #363632;
+  border-radius: 8px;
+}
+
+/* File grid & list view selection */
+.nautilus-window .nautilus-list-view row:selected,
+.nautilus-window .nautilus-grid-view child:selected,
+.nautilus-window gridview > child:selected,
+.nautilus-window listview > row:selected {
+  background-color: rgba(234, 234, 228, 0.16);
+  color: #eaeae4;
+  outline: 1px solid rgba(234, 234, 228, 0.5);
+  border-radius: 8px;
+}
+
+.nautilus-window .nautilus-list-view row:hover,
+.nautilus-window .nautilus-grid-view child:hover,
+.nautilus-window gridview > child:hover,
+.nautilus-window listview > row:hover {
+  background-color: #222220;
+  border-radius: 8px;
+}
+
+/* Floating selection / status pill */
+.nautilus-window .floating-bar {
+  background-color: #141414;
+  color: #eaeae4;
+  border: 1px solid #363632;
+  border-radius: 8px;
+}
+
+/* Minimal monochrome scrollbars */
+scrollbar slider {
+  background-color: #565651;
+  border-radius: 99px;
+}
+
+scrollbar slider:hover {
+  background-color: #8a8a83;
+}
+
+scrollbar slider:active {
+  background-color: #eaeae4;
+}
+
+separator {
+  background-color: #252522;
 }

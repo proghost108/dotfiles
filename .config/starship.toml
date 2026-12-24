@@ -1,20 +1,102 @@
-# Minimal e-ink monochrome Starship prompt
+# Editorial two-line pill Starship prompt — e-ink monochrome palette
+"$schema" = 'https://starship.rs/config-schema.json'
 add_newline = true
-format = "$directory$git_branch$git_status$character"
+
+format = """
+[╭─](#363632)\
+[](#eaeae4)\
+$os\
+[](#eaeae4) \
+[](#1c1c1a)\
+$directory\
+[](#1c1c1a)\
+$git_branch\
+$git_status\
+$line_break\
+[╰─](#363632)$character"""
+
+right_format = """\
+$nodejs$python$rust$golang$lua\
+$cmd_duration\
+$time"""
+
+[os]
+disabled = false
+style = "bg:#eaeae4 fg:#0a0a0a bold"
+format = "[$symbol]($style)"
+
+[os.symbols]
+Arch = "  "
+Linux = "  "
 
 [directory]
-style = "bold #eaeae4"
+style = "bg:#1c1c1a fg:#eaeae4 bold"
+format = "[ $path ]($style)[$read_only]($read_only_style)"
 truncation_length = 3
 truncation_symbol = "…/"
+read_only = "  "
+read_only_style = "bg:#1c1c1a fg:#8a8a83"
+
+[directory.substitutions]
+"Documents" = "󰈙 docs"
+"Downloads" = "󰇚 dl"
+"Pictures" = "󰉏 pics"
+"Videos" = "󰕧 vids"
+"dotfiles" = "󰒓 dotfiles"
 
 [git_branch]
 symbol = " "
-format = "[$symbol$branch]($style) "
-style = "#8a8a83"
+format = " [](#252522)[ $symbol$branch ]($style)"
+style = "bg:#252522 fg:#d0d0c8 bold"
 
 [git_status]
-style = "#b4b4ac"
-format = "([$all_status$ahead_behind]($style) )"
+format = "([$all_status$ahead_behind ]($style))[](#252522)"
+style = "bg:#252522 fg:#8a8a83"
+conflicted = "!"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?${count}"
+stashed = "≡"
+modified = "~${count}"
+staged = "+${count}"
+deleted = "-${count}"
+
+[cmd_duration]
+min_time = 1000
+format = "[](#1c1c1a)[  $duration ]($style)[](#1c1c1a) "
+style = "bg:#1c1c1a fg:#b4b4ac"
+
+[nodejs]
+symbol = " "
+format = "[](#141414)[ $symbol$version ]($style)[](#141414) "
+style = "bg:#141414 fg:#8a8a83"
+
+[python]
+symbol = " "
+format = "[](#141414)[ $symbol$version ]($style)[](#141414) "
+style = "bg:#141414 fg:#8a8a83"
+
+[rust]
+symbol = " "
+format = "[](#141414)[ $symbol$version ]($style)[](#141414) "
+style = "bg:#141414 fg:#8a8a83"
+
+[golang]
+symbol = " "
+format = "[](#141414)[ $symbol$version ]($style)[](#141414) "
+style = "bg:#141414 fg:#8a8a83"
+
+[lua]
+symbol = " "
+format = "[](#141414)[ $symbol$version ]($style)[](#141414) "
+style = "bg:#141414 fg:#8a8a83"
+
+[time]
+disabled = false
+time_format = "%H:%M"
+format = "[](#141414)[ $time ]($style)[](#141414)"
+style = "bg:#141414 fg:#8a8a83"
 
 [character]
 success_symbol = "[❯](bold #eaeae4)"

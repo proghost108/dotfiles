@@ -35,7 +35,7 @@ restore_file() {
     fi
 }
 
-for dir in hypr quickshell waybar kitty nvim swaync fastfetch rofi btop cava yazi fontconfig greetd qt6ct gtk-3.0 gtk-4.0; do
+for dir in hypr quickshell waybar kitty nvim swaync fastfetch rofi btop cava yazi luciole fontconfig greetd qt6ct gtk-3.0 gtk-4.0; do
     restore_dir ".config/$dir"
 done
 

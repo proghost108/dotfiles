@@ -3,7 +3,6 @@
 -- EDIT THIS CONFIG ACCORDING TO THE WIKI INSTRUCTIONS.  --
 -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
 
-
 -- This is an example Hyprland Lua config file.
 -- Refer to the wiki for more information.
 -- https://wiki.hypr.land/configuring/
@@ -15,29 +14,26 @@
 -- Create your files separately and then require them like this:
 -- require("myColors")
 
-
 ------------------
 ---- MONITORS ----
 ------------------
 
 -- See https://wiki.hypr.land/configuring/core/monitors/
 hl.monitor({
-  output   = "HDMI-A-1",
-  mode     = "1920x1080@60",
-  position = "auto",
-  scale    = 1,
+	output = "HDMI-A-1",
+	mode = "1920x1080@60",
+	position = "auto",
+	scale = 1,
 })
-
 
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
 
 -- Set programs that you use
-local terminal    = "kitty"
-local fileManager = "nautilus"
-local menu        = "rofi -show drun"
-
+local terminal = "kitty"
+local fileManager = "luciole"
+local menu = "rofi -show drun"
 
 -------------------
 ---- AUTOSTART ----
@@ -49,16 +45,15 @@ local menu        = "rofi -show drun"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function()
-  hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")
-  hl.exec_cmd("swaync")
-  hl.exec_cmd("quickshell")
-  hl.exec_cmd("hypridle")
-  hl.exec_cmd("hyprctl setcursor Bibata-Modern-Classic 18")
-  hl.exec_cmd("awww-daemon")
-  hl.exec_cmd("sh -c 'sleep 0.5 && awww img /home/rai/Pictures/Wallpapers/suryamandal.png'")
-  hl.exec_cmd("wl-paste --watch cliphist store")
+	hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")
+	hl.exec_cmd("swaync")
+	hl.exec_cmd("quickshell")
+	hl.exec_cmd("hypridle")
+	hl.exec_cmd("hyprctl setcursor Bibata-Modern-Classic 18")
+	hl.exec_cmd("awww-daemon")
+	hl.exec_cmd("sh -c 'sleep 0.5 && awww img /home/rai/Pictures/Wallpapers/suryamandal.png'")
+	hl.exec_cmd("wl-paste --watch cliphist store")
 end)
-
 
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
@@ -73,7 +68,6 @@ hl.env("MOZ_ENABLE_WAYLAND", "1")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("LIBVA_DRIVER_NAME", "nouveau")
 
-
 -----------------------
 ----- PERMISSIONS -----
 -----------------------
@@ -83,18 +77,17 @@ hl.env("LIBVA_DRIVER_NAME", "nouveau")
 -- for security reasons
 
 hl.config({
-  ecosystem = {
-    enforce_permissions = false,
-  },
-  cursor = {
-    no_hardware_cursors = true,
-  }
+	ecosystem = {
+		enforce_permissions = false,
+	},
+	cursor = {
+		no_hardware_cursors = true,
+	},
 })
 
 -- hl.permission("/usr/(bin|local/bin)/grim", "screencopy", "allow")
 -- hl.permission("/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland", "screencopy", "allow")
 -- hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
-
 
 -----------------------
 ---- LOOK AND FEEL ----
@@ -102,52 +95,52 @@ hl.config({
 
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
 hl.config({
-  general = {
-    gaps_in          = 5,
-    gaps_out         = 10,
+	general = {
+		gaps_in = 5,
+		gaps_out = 10,
 
-    border_size      = 1,
+		border_size = 1,
 
-    col              = {
-      active_border   = "rgba(eaeae4ff)",
-      inactive_border = "rgba(363632cc)",
-    },
+		col = {
+			active_border = "rgba(eaeae4ff)",
+			inactive_border = "rgba(363632cc)",
+		},
 
-    -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
-    resize_on_border = false,
+		-- Set to true to enable resizing windows by clicking and dragging on borders and gaps
+		resize_on_border = false,
 
-    -- Please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
-    allow_tearing    = false,
+		-- Please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
+		allow_tearing = false,
 
-    layout           = "dwindle",
-  },
+		layout = "dwindle",
+	},
 
-  decoration = {
-    rounding         = 8,
-    rounding_power   = 2,
+	decoration = {
+		rounding = 8,
+		rounding_power = 2,
 
-    -- Change transparency of focused and unfocused windows
-    active_opacity   = 1.0,
-    inactive_opacity = 0.94,
+		-- Change transparency of focused and unfocused windows
+		active_opacity = 1.0,
+		inactive_opacity = 0.94,
 
-    shadow           = {
-      enabled      = true,
-      range        = 14,
-      render_power = 3,
-      color        = 0x55000000,
-    },
+		shadow = {
+			enabled = true,
+			range = 14,
+			render_power = 3,
+			color = 0x55000000,
+		},
 
-    blur             = {
-      enabled  = true,
-      size     = 4,
-      passes   = 2,
-      vibrancy = 0.1696,
-    },
-  },
+		blur = {
+			enabled = true,
+			size = 4,
+			passes = 2,
+			vibrancy = 0.1696,
+		},
+	},
 
-  animations = {
-    enabled = true,
-  },
+	animations = {
+		enabled = true,
+	},
 })
 
 -- Default curves and animations, see https://wiki.hypr.land/configuring/core/animations/
@@ -199,23 +192,23 @@ hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" 
 
 -- See https://wiki.hypr.land/configuring/layouts/dwindle-layout/ for more
 hl.config({
-  dwindle = {
-    preserve_split = true, -- You probably want this
-  },
+	dwindle = {
+		preserve_split = true, -- You probably want this
+	},
 })
 
 -- See https://wiki.hypr.land/configuring/layouts/master-layout/ for more
 hl.config({
-  master = {
-    new_status = "master",
-  },
+	master = {
+		new_status = "master",
+	},
 })
 
 -- See https://wiki.hypr.land/configuring/layouts/scrolling-layout/ for more
 hl.config({
-  scrolling = {
-    fullscreen_on_one_column = true,
-  },
+	scrolling = {
+		fullscreen_on_one_column = true,
+	},
 })
 
 ----------------
@@ -223,61 +216,58 @@ hl.config({
 ----------------
 
 hl.config({
-  misc = {
-    force_default_wallpaper = 0,
-    disable_hyprland_logo   = true,
-    focus_on_activate       = true,
-  },
+	misc = {
+		force_default_wallpaper = 0,
+		disable_hyprland_logo = true,
+		focus_on_activate = true,
+	},
 })
-
 
 ----------------
 ---- LAYERS ----
 ----------------
 
 hl.config({
-  layers = {
-    allow_new_top_layers_over_existing_fullscreen = true, -- Set to false to make newly mapped top layers render below existing covering fullscreen window
-  },
+	layers = {
+		allow_new_top_layers_over_existing_fullscreen = true, -- Set to false to make newly mapped top layers render below existing covering fullscreen window
+	},
 })
-
 
 ---------------
 ---- INPUT ----
 ---------------
 
 hl.config({
-  input = {
-    kb_layout     = "us",
-    kb_variant    = "",
-    kb_model      = "",
-    kb_options    = "",
-    kb_rules      = "",
+	input = {
+		kb_layout = "us",
+		kb_variant = "",
+		kb_model = "",
+		kb_options = "",
+		kb_rules = "",
 
-    follow_mouse  = 1,
+		follow_mouse = 1,
 
-    accel_profile = "flat",
-    sensitivity   = 0.5, -- -1.0 - 1.0, 0 means no modification.
+		accel_profile = "flat",
+		sensitivity = 0.5, -- -1.0 - 1.0, 0 means no modification.
 
-    touchpad      = {
-      natural_scroll = false,
-    },
-  },
+		touchpad = {
+			natural_scroll = false,
+		},
+	},
 })
 
 hl.gesture({
-  fingers = 3,
-  direction = "horizontal",
-  action = "workspace"
+	fingers = 3,
+	direction = "horizontal",
+	action = "workspace",
 })
 
 -- Example per-device config
 -- See https://wiki.hypr.land/configuring/core/devices/ for more
 hl.device({
-  name        = "epic-mouse-v1",
-  sensitivity = -0.5,
+	name = "epic-mouse-v1",
+	sensitivity = -0.5,
 })
-
 
 ---------------------
 ---- KEYBINDINGS ----
@@ -290,17 +280,25 @@ hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 
 -- closeWindowBind:set_enabled(false)
-hl.bind(mainMod .. " + M",
-  hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+hl.bind(
+	mainMod .. " + M",
+	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
+)
 
-hl.bind(mainMod .. " + V",
-  hl.dsp.exec_cmd(
-    'qs ipc call clipboard toggle || pkill -x rofi || { sel=$(cliphist list | rofi -dmenu -display-columns 2 -p "Clipboard" -theme ~/.config/rofi/launchers/type-1/style-3.rasi -theme-str "window { width: 900px; }") && printf "%s" "$sel" | cliphist decode | wl-copy; }'))
+hl.bind(
+	mainMod .. " + V",
+	hl.dsp.exec_cmd(
+		'qs ipc call clipboard toggle || pkill -x rofi || { sel=$(cliphist list | rofi -dmenu -display-columns 2 -p "Clipboard" -theme ~/.config/rofi/launchers/type-1/style-3.rasi -theme-str "window { width: 900px; }") && printf "%s" "$sel" | cliphist decode | wl-copy; }'
+	)
+)
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("qs ipc call lock lock || hyprlock"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
-hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("qs ipc call launcher toggle || pkill -x rofi || ~/.config/rofi/launchers/type-1/launcher.sh"))
+hl.bind(
+	mainMod .. " + D",
+	hl.dsp.exec_cmd("qs ipc call launcher toggle || pkill -x rofi || ~/.config/rofi/launchers/type-1/launcher.sh")
+)
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs ipc call wallpaper toggle"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("qs ipc call bluetooth toggle || blueman-manager"))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("qs ipc call audio toggle"))
@@ -318,20 +316,25 @@ hl.bind(mainMod .. " + SHIFT + R", hl.dsp.submap("resize"))
 hl.bind("SUPER + SHIFT + N", hl.dsp.exec_cmd("pkill -x hyprsunset || hyprsunset -t 4000"))
 
 hl.define_submap("resize", function()
-  hl.bind("right", hl.dsp.window.resize({ x = 30, y = 0, relative = true }), { repeating = true })
-  hl.bind("left", hl.dsp.window.resize({ x = -30, y = 0, relative = true }), { repeating = true })
-  hl.bind("up", hl.dsp.window.resize({ x = 0, y = -30, relative = true }), { repeating = true })
-  hl.bind("down", hl.dsp.window.resize({ x = 0, y = 30, relative = true }), { repeating = true })
-  hl.bind("l", hl.dsp.window.resize({ x = 30, y = 0, relative = true }), { repeating = true })
-  hl.bind("h", hl.dsp.window.resize({ x = -30, y = 0, relative = true }), { repeating = true })
-  hl.bind("k", hl.dsp.window.resize({ x = 0, y = -30, relative = true }), { repeating = true })
-  hl.bind("j", hl.dsp.window.resize({ x = 0, y = 30, relative = true }), { repeating = true })
-  hl.bind("Escape", hl.dsp.submap("reset"))
-  hl.bind("Return", hl.dsp.submap("reset"))
+	hl.bind("right", hl.dsp.window.resize({ x = 30, y = 0, relative = true }), { repeating = true })
+	hl.bind("left", hl.dsp.window.resize({ x = -30, y = 0, relative = true }), { repeating = true })
+	hl.bind("up", hl.dsp.window.resize({ x = 0, y = -30, relative = true }), { repeating = true })
+	hl.bind("down", hl.dsp.window.resize({ x = 0, y = 30, relative = true }), { repeating = true })
+	hl.bind("l", hl.dsp.window.resize({ x = 30, y = 0, relative = true }), { repeating = true })
+	hl.bind("h", hl.dsp.window.resize({ x = -30, y = 0, relative = true }), { repeating = true })
+	hl.bind("k", hl.dsp.window.resize({ x = 0, y = -30, relative = true }), { repeating = true })
+	hl.bind("j", hl.dsp.window.resize({ x = 0, y = 30, relative = true }), { repeating = true })
+	hl.bind("Escape", hl.dsp.submap("reset"))
+	hl.bind("Return", hl.dsp.submap("reset"))
 end)
 
 -- Region screenshot (annotate with satty if installed, else copy to clipboard)
-hl.bind("PRINT", hl.dsp.exec_cmd('pkill -x slurp || { region=$(slurp) && grim -g "$region" - | { command -v satty >/dev/null 2>&1 && satty -f - || wl-copy; }; }'))
+hl.bind(
+	"PRINT",
+	hl.dsp.exec_cmd(
+		'pkill -x slurp || { region=$(slurp) && grim -g "$region" - | { command -v satty >/dev/null 2>&1 && satty -f - || wl-copy; }; }'
+	)
+)
 
 -- Fullscreen screenshot (Shift + Print Screen)
 hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd("grim - | wl-copy"))
@@ -351,9 +354,9 @@ hl.bind(mainMod .. " + SHIFT + down", hl.dsp.window.move({ direction = "down" })
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
 for i = 1, 10 do
-  local key = i % 10 -- 10 maps to key 0
-  hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-  hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+	local key = i % 10 -- 10 maps to key 0
+	hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
 -- Example special workspace (scratchpad)
@@ -369,14 +372,26 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Laptop multimedia keys for volume and LCD brightness
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
-  { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
-  { locked = true, repeating = true })
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
-  { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
-  { locked = true, repeating = true })
+hl.bind(
+	"XF86AudioRaiseVolume",
+	hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
+	{ locked = true, repeating = true }
+)
+hl.bind(
+	"XF86AudioLowerVolume",
+	hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
+	{ locked = true, repeating = true }
+)
+hl.bind(
+	"XF86AudioMute",
+	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
+	{ locked = true, repeating = true }
+)
+hl.bind(
+	"XF86AudioMicMute",
+	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
+	{ locked = true, repeating = true }
+)
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
 
@@ -385,7 +400,6 @@ hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
-
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
@@ -396,27 +410,27 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 -- Example window rules that are useful
 
 local suppressMaximizeRule = hl.window_rule({
-  -- Ignore maximize requests from all apps. You'll probably like this.
-  name           = "suppress-maximize-events",
-  match          = { class = ".*" },
+	-- Ignore maximize requests from all apps. You'll probably like this.
+	name = "suppress-maximize-events",
+	match = { class = ".*" },
 
-  suppress_event = "maximize",
+	suppress_event = "maximize",
 })
 -- suppressMaximizeRule:set_enabled(false)
 
 hl.window_rule({
-  -- Fix some dragging issues with XWayland
-  name     = "fix-xwayland-drags",
-  match    = {
-    class      = "^$",
-    title      = "^$",
-    xwayland   = true,
-    float      = true,
-    fullscreen = false,
-    pin        = false,
-  },
+	-- Fix some dragging issues with XWayland
+	name = "fix-xwayland-drags",
+	match = {
+		class = "^$",
+		title = "^$",
+		xwayland = true,
+		float = true,
+		fullscreen = false,
+		pin = false,
+	},
 
-  no_focus = true,
+	no_focus = true,
 })
 
 -- Layer rules also return a handle.
@@ -429,26 +443,26 @@ hl.window_rule({
 
 -- Frosted blur for SwayNC and Quickshell overlays
 hl.layer_rule({
-  name         = "blur-swaync",
-  match        = { namespace = "^swaync-(control-center|notification-window)$" },
-  blur         = true,
-  ignore_alpha = 0.2,
+	name = "blur-swaync",
+	match = { namespace = "^swaync-(control-center|notification-window)$" },
+	blur = true,
+	ignore_alpha = 0.2,
 })
 
 hl.layer_rule({
-  name         = "blur-quickshell-overlays",
-  match        = { namespace = "^qs-(launcher|clipboard|power|wallpaper|bluetooth|cheatsheet|audio|capture|notes|sysmon)$" },
-  blur         = true,
-  ignore_alpha = 0.2,
+	name = "blur-quickshell-overlays",
+	match = { namespace = "^qs-(launcher|clipboard|power|wallpaper|bluetooth|cheatsheet|audio|capture|notes|sysmon)$" },
+	blur = true,
+	ignore_alpha = 0.2,
 })
 
 -- Hyprland-run windowrule
 hl.window_rule({
-  name  = "move-hyprland-run",
-  match = { class = "hyprland-run" },
+	name = "move-hyprland-run",
+	match = { class = "hyprland-run" },
 
-  move  = "20 monitor_h-120",
-  float = true,
+	move = "20 monitor_h-120",
+	float = true,
 })
 
 -- Float and center system/utility windows

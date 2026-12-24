@@ -1,7 +1,7 @@
-/* E-ink monochrome GTK3 overrides */
+/* E-ink monochrome GTK3 overrides (incl. Thunar) */
 @define-color theme_bg_color #0a0a0a;
 @define-color theme_fg_color #eaeae4;
-@define-color theme_base_color #141414;
+@define-color theme_base_color #10100f;
 @define-color theme_text_color #eaeae4;
 @define-color theme_selected_bg_color #eaeae4;
 @define-color theme_selected_fg_color #0a0a0a;
@@ -11,3 +11,67 @@
 @define-color accent_color #eaeae4;
 @define-color accent_bg_color #eaeae4;
 @define-color accent_fg_color #0a0a0a;
+
+window,
+dialog,
+.background {
+  background-color: #0a0a0a;
+  color: #eaeae4;
+}
+
+headerbar,
+toolbar,
+menubar {
+  background-color: #0a0a0a;
+  color: #eaeae4;
+  border-color: #252522;
+}
+
+/* Thunar & GTK3 file manager sidebar/views */
+.thunar .sidebar,
+.thunar .sidebar treeview,
+scrolledwindow.sidebar treeview {
+  background-color: #0e0e0d;
+  color: #d0d0c8;
+}
+
+.thunar .sidebar treeview:selected,
+treeview.view:selected,
+iconview.view:selected {
+  background-color: #eaeae4;
+  color: #0a0a0a;
+}
+
+.thunar .standard-view,
+treeview.view,
+iconview.view {
+  background-color: #10100f;
+  color: #eaeae4;
+}
+
+entry {
+  background-color: #141414;
+  color: #eaeae4;
+  border: 1px solid #363632;
+}
+
+menu,
+popover {
+  background-color: #141414;
+  color: #eaeae4;
+  border: 1px solid #363632;
+}
+
+menuitem:hover {
+  background-color: #eaeae4;
+  color: #0a0a0a;
+}
+
+scrollbar slider {
+  background-color: #565651;
+  border-radius: 99px;
+}
+
+scrollbar slider:hover {
+  background-color: #eaeae4;
+}
