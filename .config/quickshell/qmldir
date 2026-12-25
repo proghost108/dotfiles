@@ -7,6 +7,7 @@ OsdOverlay 1.0 OsdOverlay.qml
 DesktopClock 1.0 DesktopClock.qml
 WorkspacesModule 1.0 WorkspacesModule.qml
 SubmapModule 1.0 SubmapModule.qml
+MediaModule 1.0 MediaModule.qml
 ClockModule 1.0 ClockModule.qml
 StatusCapsule 1.0 StatusCapsule.qml
 TrayModule 1.0 TrayModule.qml

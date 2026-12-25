@@ -1,97 +1,146 @@
 import QtQuick
 import Quickshell.Services.Mpris
 
-Island {
+Item {
     id: root
 
-    readonly property var player: Services.activePlayer
+    property real _livePosition: 0
+
+    readonly property var players: Mpris.players ? Mpris.players.values : []
+
+    readonly property var player: {
+        if (!players || players.length === 0) return null;
+        for (let i = 0; i < players.length; i++) {
+            if (players[i] && players[i].playbackState === MprisPlaybackState.Playing) return players[i];
+        }
+        for (let i = 0; i < players.length; i++) {
+            if (players[i] && (players[i].trackTitle || "") !== "") return players[i];
+        }
+        return players[0] || null;
+    }
+
     readonly property bool isPlaying: player !== null && player.playbackState === MprisPlaybackState.Playing
+    readonly property real progress: (player && player.length > 0)
+        ? Math.max(0, Math.min(1, _livePosition / player.length))
+        : 0
+
+    readonly property string displayText: {
+        if (!player) return "";
+        const title = (player.trackTitle || "").trim();
+        const artist = (player.trackArtist || "").trim();
+        if (title !== "" && artist !== "") return title + " · " + artist;
+        if (title !== "") return title;
+        return player.identity || "Playing";
+    }
+
     visible: player !== null
-    hovered: mediaMouse.containsMouse
-    dimmed: !isPlaying
+    implicitWidth: visible ? 192 : 0
+    implicitHeight: Theme.barHeight
 
-    color: isPlaying ? Theme.inkSurface : (hovered ? Theme.inkSurface : Theme.inkBg)
-    border.color: isPlaying ? Theme.paperMuted : (hovered ? Theme.paperMuted : Theme.inkDivider)
+    onPlayerChanged: syncPosition()
+    onIsPlayingChanged: syncPosition()
 
-    progress: (player && player.length > 0) ? (player.position / player.length) : -1
-    progressColor: isPlaying ? Theme.paperFg : Theme.paperDim
-
-    function playerIcon(identity) {
-        const id = (identity || "").toLowerCase();
-        if (id.indexOf("spotify") !== -1) return "󰓇";
-        if (id.indexOf("firefox") !== -1) return "󰈹";
-        if (id.indexOf("chrom") !== -1) return "󰊯";
-        if (id.indexOf("mpv") !== -1) return "";
-        if (id.indexOf("vlc") !== -1) return "󰕼";
-        return "󰎈";
+    function syncPosition() {
+        _livePosition = (player && player.position > 0) ? player.position : 0;
     }
 
-    function fmtTime(sec) {
-        if (!sec || sec < 0 || isNaN(sec)) return "0:00";
-        const total = Math.floor(sec);
-        const m = Math.floor(total / 60);
-        const s = total % 60;
-        return m + ":" + (s < 10 ? "0" + s : s);
+    Connections {
+        target: root.player
+        ignoreUnknownSignals: true
+        function onPositionChanged() { root.syncPosition(); }
+        function onTrackChanged() { root.syncPosition(); }
+        function onPostTrackChanged() { root.syncPosition(); }
     }
 
-    function truncate(str, maxLen) {
-        if (!str) return "";
-        return str.length > maxLen ? str.slice(0, maxLen - 1) + "…" : str;
-    }
-
-    Row {
-        anchors.centerIn: parent
-        spacing: 7
-
-        Text {
-            anchors.verticalCenter: parent.verticalCenter
-            text: root.playerIcon(root.player?.identity)
-            font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontSize + 2
-            color: root.isPlaying ? Theme.paperFg : Theme.paperDim
-        }
-
-        Text {
-            anchors.verticalCenter: parent.verticalCenter
-            text: root.isPlaying ? "󰐊" : "󰏤"
-            font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontSize
-            color: root.isPlaying ? Theme.paperFg : Theme.paperDim
-        }
-
-        Text {
-            anchors.verticalCenter: parent.verticalCenter
-            text: {
-                if (!root.player) return "";
-                const title = root.truncate(root.player.trackTitle || "Unknown", 18);
-                const artist = root.truncate(root.player.trackArtist || "", 12);
-                let label = artist ? (title + " · " + artist) : title;
-                if (root.player.length > 0) {
-                    label += "  [" + root.fmtTime(root.player.position) + "/" + root.fmtTime(root.player.length) + "]";
-                }
-                return label;
-            }
-            font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontSize
-            font.italic: !root.isPlaying
-            color: root.isPlaying ? Theme.paperFg : Theme.paperDim
-        }
-    }
-
-    MouseArea {
-        id: mediaMouse
-        anchors.fill: parent
-        hoverEnabled: true
-        acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
-        cursorShape: Qt.PointingHandCursor
-        onClicked: mouse => {
+    Timer {
+        interval: 1000
+        repeat: true
+        running: root.isPlaying && root.visible
+        onTriggered: {
             if (!root.player) return;
-            if (mouse.button === Qt.LeftButton && root.player.canTogglePlaying) {
-                root.player.togglePlaying();
-            } else if (mouse.button === Qt.RightButton && root.player.canGoNext) {
-                root.player.next();
-            } else if (mouse.button === Qt.MiddleButton && root.player.canGoPrevious) {
-                root.player.previous();
+            if (root.player.length > 0) {
+                root._livePosition = Math.min(root.player.length, root._livePosition + 1);
+            } else {
+                root._livePosition += 1;
+            }
+        }
+    }
+
+    // Pure display-only e-ink media pill (~2 inches wide on 27" 1080p)
+    Rectangle {
+        anchors.fill: parent
+        radius: Theme.pillRadius
+        color: Theme.inkBg
+        border.width: 1
+        border.color: root.isPlaying ? Theme.inkBorder : Theme.inkDivider
+        clip: true
+
+        Behavior on border.color { ColorAnimation { duration: 140 } }
+
+        // Subtle progress bar along the bottom edge
+        Rectangle {
+            visible: root.player !== null && root.player.length > 0
+            anchors.bottom: parent.bottom
+            anchors.left: parent.left
+            anchors.leftMargin: 14
+            height: 2
+            radius: 1
+            width: Math.max(0, Math.round((parent.width - 28) * root.progress))
+            color: root.isPlaying ? Theme.paperFg : Theme.paperDim
+            opacity: root.isPlaying ? 0.65 : 0.3
+
+            Behavior on width { NumberAnimation { duration: 400; easing.type: Easing.OutCubic } }
+        }
+
+        Row {
+            anchors.fill: parent
+            anchors.leftMargin: 14
+            anchors.rightMargin: 14
+            spacing: 9
+
+            // Minimal 3-bar equalizer
+            Row {
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 2
+                height: 12
+
+                Repeater {
+                    model: [
+                        { lo: 3, hi: 11, dur: 420 },
+                        { lo: 4, hi: 12, dur: 310 },
+                        { lo: 3, hi: 9,  dur: 490 }
+                    ]
+
+                    delegate: Rectangle {
+                        required property var modelData
+                        anchors.bottom: parent.bottom
+                        anchors.bottomMargin: root.isPlaying ? 0 : 4
+                        width: 2
+                        height: root.isPlaying ? modelData.hi : 3
+                        radius: 1
+                        color: root.isPlaying ? Theme.paperFg : Theme.paperDim
+
+                        SequentialAnimation on height {
+                            running: root.isPlaying
+                            loops: Animation.Infinite
+                            NumberAnimation { to: modelData.lo; duration: modelData.dur; easing.type: Easing.InOutSine }
+                            NumberAnimation { to: modelData.hi; duration: modelData.dur; easing.type: Easing.InOutSine }
+                        }
+                    }
+                }
+            }
+
+            // Track title · artist (elided cleanly to fit pill)
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                width: parent.width - 21
+                elide: Text.ElideRight
+                text: root.displayText
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.fontSize - 1
+                font.weight: root.isPlaying ? Font.Medium : Font.Normal
+                font.italic: !root.isPlaying
+                color: root.isPlaying ? Theme.paperFg : Theme.paperMuted
             }
         }
     }

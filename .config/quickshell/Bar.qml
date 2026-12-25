@@ -30,6 +30,7 @@ PanelWindow {
 
             WorkspacesModule {}
             SubmapModule {}
+            MediaModule {}
 
             Island {
                 visible: Services.recording
